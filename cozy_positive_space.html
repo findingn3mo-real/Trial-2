@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Positive Space ✨</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ffd6e8, #d6e4ff, #fff4c2, #d7ffe9);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      position: relative;
+      padding: 20px;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.8);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 550px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      color: #333;
+      position: relative;
+      z-index: 10;
+    }
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .emoji:hover {
+      transform: scale(1.2) rotate(8deg);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      margin-bottom: 25px;
+    }
+
+    #quote {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      animation: fade 0.4s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-family: inherit;
+    }
+
+    .main-btn {
+      background: #6f8cff;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,0.5);
+      color: #333;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .favorites {
+      margin-top: 25px;
+      text-align: left;
+      max-height: 120px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .favorites h3 {
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .favorite-item {
+      background: rgba(255,255,255,0.35);
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .mode-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 1.2rem;
+      background: rgba(255,255,255,0.4);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    body.dark {
+      background: linear-gradient(-45deg, #141414, #222831, #2f3640, #1b1b2f);
+      color: white;
+    }
+
+    body.dark .card {
+      background: rgba(20,20,20,0.45);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    body.dark .secondary-btn {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    body.dark .favorite-item {
+      background: rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mode-toggle" onclick="toggleDarkMode()">
+    🌙
+  </div>
+
+  <div class="card">
+
+    <div class="emoji" id="emoji">✨</div>
+
+    <h1>Cozy Positive Space</h1>
+
+    <p class="subtitle">
+      A tiny corner of the internet just for encouragement 🌸
+    </p>
+
+    <div id="quote"></div>
+
+    <div class="buttons">
+      <button class="main-btn" onclick="generateQuote()">
+        New Quote ✨
+      </button>
+
+      <button class="secondary-btn" onclick="saveFavorite()">
+        Save Favorite 💖
+      </button>
+    </div>
+
+    <div class="favorites">
+      <h3>Saved Favorites</h3>
+      <div id="favoritesList"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const quotes = [
+      "You are doing better than you think.",
+      "Small progress is still progress.",
+      "Resting is productive too.",
+      "You deserve kindness from yourself.",
+      "One difficult day does not define your life.",
+      "You have survived every hard day so far.",
+      "Your existence matters more than you know.",
+      "It’s okay to grow slowly.",
+      "You are worthy even on unproductive days.",
+      "There is still softness and beauty ahead.",
+      "You do not need to have everything figured out.",
+      "Tiny steps still move you forward.",
+      "The world is brighter because you are here.",
+      "You are allowed to begin again anytime.",
+      "You have made it through hard moments before."
+    ];
+
+    const emojis = ["✨", "🌸", "☁️", "💖", "🌈", "🫶", "⭐", "🐱", "🌙", "🦋"];
+
+    let currentQuote = "";
+
+    function generateQuote() {
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+      currentQuote = randomQuote;
+
+      const quoteElement = document.getElementById("quote");
+      quoteElement.style.animation = "none";
+      void quoteElement.offsetWidth;
+      quoteElement.style.animation = "fade 0.4s ease";
+
+      quoteElement.innerText = randomQuote;
+      document.getElementById("emoji").innerText = randomEmoji;
+    }
+
+    function saveFavorite() {
+      if (!currentQuote) return;
+
+      let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+      if (!favorites.includes(currentQuote)) {
+        favorites.push(currentQuote);
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+        loadFavorites();
+      }
+    }
+
+    function loadFavorites() {
+      const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+      const container = document.getElementById("favoritesList");
+      container.innerHTML = "";
+
+      favorites.forEach(fav => {
+        const div = document.createElement("div");
+        div.className = "favorite-item";
+        div.innerText = fav;
+        container.appendChild(div);
+      });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+    }
+
+    function createSparkles() {
+      for (let i = 0; i < 25; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.animationDuration = (5 + Math.random() * 10) + "s";
+        sparkle.style.animationDelay = Math.random() * 5 + "s";
+
+        document.body.appendChild(sparkle);
+      }
+    }
+
+    createSparkles();
+    generateQuote();
+    loadFavorites();
+  </script>
+
+</body>
+</html>
